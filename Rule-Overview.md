@@ -21,6 +21,10 @@ This wiki page gives maintainers a shorter decision-oriented view.
 | `CURATED_AI_ACTION_DETECTED` | info | Was a known AI maintainer action found and reviewed with action-specific guidance? |
 | `AI_ACTION_DETECTED` | info | Was a generic AI or agent-like action found? |
 
+Curated action profile details:
+
+https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/curated-ai-actions.md
+
 ## How to Triage Findings
 
 - Fix critical findings first.
