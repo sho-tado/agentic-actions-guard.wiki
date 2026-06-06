@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.9.1
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.9.3
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.9.1
+- uses: sho-tado/agentic-actions-guard@v1.9.3
   with:
     path: .
     format: sarif
@@ -23,6 +23,10 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ```
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
+
+Copy-paste workflow templates are available here:
+
+https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-templates.md
 
 ## Suggested Adoption Path
 

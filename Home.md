@@ -26,10 +26,12 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.9.1
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.9.3
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
 - AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
+- Drop-in workflow templates: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-templates.md
 - Workflow run handoff hardening: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-run-handoff.md
+- Open contributor tasks: https://github.com/sho-tado/agentic-actions-guard/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22
