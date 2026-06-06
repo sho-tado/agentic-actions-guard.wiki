@@ -26,7 +26,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.9.8
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.9.9
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
@@ -38,5 +38,5 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - Reviewed allowlist examples: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/allowlist-policy.md#reviewed-examples
 - Drop-in workflow templates: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-templates.md
 - Workflow run handoff hardening: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-run-handoff.md
-- Comment-triggered fixture pair: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/fixture-corpus.md
+- Fixture corpus, including comment-triggered and scheduled batch triage examples: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/fixture-corpus.md
 - Open contributor tasks: https://github.com/sho-tado/agentic-actions-guard/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22
