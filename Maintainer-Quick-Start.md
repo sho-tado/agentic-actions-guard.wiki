@@ -1,0 +1,52 @@
+# Maintainer Quick Start
+
+This page is for maintainers who want a quick safety pass before enabling AI triage, AI PR review, release-note, or auto-fix workflows in a public repository.
+
+## Local Review
+
+```powershell
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.1.0
+agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
+```
+
+Start with `--fail-on critical` so the first rollout catches the highest-risk combinations without blocking on every hardening recommendation.
+
+## GitHub Actions
+
+```yaml
+- uses: sho-tado/agentic-actions-guard@v1.1.0
+  with:
+    path: .
+    format: sarif
+    fail-on: critical
+    output: agentic-actions-guard.sarif
+```
+
+For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
+
+## Suggested Adoption Path
+
+1. Run a local review report.
+2. Fix or document critical findings.
+3. Add CI in report-only or critical-gate mode.
+4. Move AI analysis jobs toward read-only `permissions`.
+5. Split write actions into a separate trusted job or workflow.
+6. Use allowlist entries only for reviewed, temporary accepted risks.
+
+## Safe Baseline
+
+For AI analysis jobs, prefer:
+
+```yaml
+permissions:
+  contents: read
+```
+
+If the job uses `actions/checkout`, prefer:
+
+```yaml
+with:
+  persist-credentials: false
+```
+
+Only grant write permissions or persisted Git credentials to jobs that are intentionally trusted to mutate the repository.

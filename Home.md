@@ -1,1 +1,31 @@
-Welcome to the agentic-actions-guard wiki!
+# Agentic Actions Guard Wiki
+
+`agentic-actions-guard` helps OSS maintainers review AI and agentic GitHub Actions before those workflows mix untrusted public input with secrets, write tokens, privileged events, or shell execution.
+
+Use this wiki as the maintainer-oriented entry point. The repository README stays focused on installation and commands; this wiki explains adoption paths and review decisions.
+
+## Start Here
+
+- [Maintainer Quick Start](Maintainer-Quick-Start)
+- [Rule Overview](Rule-Overview)
+- [Request a Workflow Review](Request-a-Workflow-Review)
+
+## What the Tool Looks For
+
+The scanner focuses on risky combinations commonly found in AI triage, AI PR review, release-note, and auto-fix workflows:
+
+- issue, pull request, comment, review, commit, or branch text sent to an AI agent
+- secrets or provider API keys in jobs that process untrusted event text
+- broad or write-capable `GITHUB_TOKEN` permissions
+- `pull_request_target` combined with agent workflows
+- shell execution near AI output or untrusted event context
+- checkout steps in AI jobs that keep persisted Git credentials
+
+## Current Public Links
+
+- Repository: https://github.com/sho-tado/agentic-actions-guard
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.1.0
+- Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
+- Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
+- Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
+- Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
