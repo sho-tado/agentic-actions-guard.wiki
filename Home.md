@@ -19,13 +19,17 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - broad or write-capable `GITHUB_TOKEN` permissions
 - `pull_request_target` combined with agent workflows
 - shell execution near AI output or untrusted event context
+- AI-generated patches that are committed, pushed, merged, released, or commented without maintainer approval
+- privileged `workflow_run` handoffs that consume upstream AI artifacts or outputs
 - checkout steps in AI jobs that keep persisted Git credentials
 
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.8.0
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.9.1
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
+- AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
+- Workflow run handoff hardening: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-run-handoff.md

@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.8.0
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.9.1
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.8.0
+- uses: sho-tado/agentic-actions-guard@v1.9.1
   with:
     path: .
     format: sarif
@@ -32,6 +32,10 @@ For a softer rollout, use `format: annotations` first so maintainers can see fin
 4. Move AI analysis jobs toward read-only `permissions`.
 5. Split write actions into a separate trusted job or workflow.
 6. Use allowlist entries only for reviewed, temporary accepted risks.
+
+For AI auto-fix workflows, keep generated patches as artifacts until a maintainer approves the write stage:
+
+https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
 
 ## Safe Baseline
 
