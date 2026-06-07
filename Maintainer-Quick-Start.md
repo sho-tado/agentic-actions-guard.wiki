@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.9
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.10
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.9
+- uses: sho-tado/agentic-actions-guard@v1.10.10
   with:
     path: .
     format: sarif
@@ -40,6 +40,12 @@ https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/adoption-decisi
 If you already run OpenSSF Scorecard, use this comparison to decide what each tool should cover:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/openssf-scorecard-comparison.md
+
+Before adding an accepted-risk policy to CI, validate it locally:
+
+```powershell
+agentic-actions-guard validate-allowlist agentic-actions-guard.allowlist.json
+```
 
 For temporary accepted risks, use reviewed allowlist examples with a non-empty reason, owner, expiry date, rationale, and removal condition:
 
