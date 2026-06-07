@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.2
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.3
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.2
+- uses: sho-tado/agentic-actions-guard@v1.10.3
   with:
     path: .
     format: sarif
@@ -24,6 +24,10 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ```
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
+
+The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, and suggested next actions:
+
+https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/step-summary-example.md
 
 Copy-paste workflow templates are available here:
 
