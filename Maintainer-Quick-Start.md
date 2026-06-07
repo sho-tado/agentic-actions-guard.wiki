@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.7
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.8
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.7
+- uses: sho-tado/agentic-actions-guard@v1.10.8
   with:
     path: .
     format: sarif
@@ -25,7 +25,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
 
-The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, and suggested next actions:
+The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/step-summary-example.md
 
@@ -41,7 +41,7 @@ If you already run OpenSSF Scorecard, use this comparison to decide what each to
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/openssf-scorecard-comparison.md
 
-For temporary accepted risks, use reviewed allowlist examples with a non-empty reason, owner, review date, and removal condition:
+For temporary accepted risks, use reviewed allowlist examples with a non-empty reason, owner, expiry date, rationale, and removal condition:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/allowlist-policy.md#reviewed-examples
 
