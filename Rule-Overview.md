@@ -4,7 +4,11 @@ The canonical rule reference lives in the repository docs:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
 
-This wiki page gives maintainers a shorter decision-oriented view.
+This wiki page gives maintainers a shorter decision-oriented view. The same catalog can be inspected from the CLI:
+
+```bash
+agentic-actions-guard rules --format json
+```
 
 | Rule | Severity | Maintainer question |
 |---|---:|---|
