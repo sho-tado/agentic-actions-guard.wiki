@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.13
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.14
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.13
+- uses: sho-tado/agentic-actions-guard@v1.10.14
   with:
     path: .
     format: sarif
@@ -25,7 +25,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
 
-The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, and rationale, without re-opening suppressed findings as active alerts:
+The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, rationale, and removal condition, without re-opening suppressed findings as active alerts:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/step-summary-example.md
 
@@ -48,6 +48,8 @@ agentic-actions-guard validate-allowlist agentic-actions-guard.allowlist.json
 agentic-actions-guard validate-allowlist agentic-actions-guard.allowlist.json --max-expiry-days 30 --require-removal-condition
 agentic-actions-guard rules --format json
 ```
+
+Allowlist `rule` matchers must use exact known rule IDs. Windows-style workflow paths are normalized before matching, so local policies can use either `\` or `/` separators.
 
 For temporary accepted risks, use reviewed allowlist examples with a non-empty reason, owner, expiry date, rationale, and removal condition:
 
