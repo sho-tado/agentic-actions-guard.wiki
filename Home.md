@@ -27,13 +27,14 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.14
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.15
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
 - Rule catalog CLI: `agentic-actions-guard rules --format json`
 - Allowlist expiry/removal-condition check: `agentic-actions-guard validate-allowlist policy.json --max-expiry-days 30 --require-removal-condition`
 - Allowlist matcher hardening: exact known rule IDs; Windows path separators normalized before matching
+- Finding lifecycle and output contract: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/finding-lifecycle.md
 - Curated AI action checks: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/curated-ai-actions.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
 - AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
