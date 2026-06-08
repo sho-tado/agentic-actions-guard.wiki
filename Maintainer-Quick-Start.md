@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.17
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.18
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,12 +14,14 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.17
+- uses: sho-tado/agentic-actions-guard@v1.10.18
   with:
     path: .
     format: sarif
     fail-on: critical
     output: agentic-actions-guard.sarif
+    allowlist-max-expiry-days: "30"
+    allowlist-require-removal-condition: "true"
     step-summary: "true"
 ```
 
@@ -46,6 +48,7 @@ Before adding an accepted-risk policy to CI, validate it locally. You can also p
 ```powershell
 agentic-actions-guard validate-allowlist agentic-actions-guard.allowlist.json
 agentic-actions-guard validate-allowlist agentic-actions-guard.allowlist.json --max-expiry-days 30 --require-removal-condition
+agentic-actions-guard scan . --allowlist agentic-actions-guard.allowlist.json --allowlist-max-expiry-days 30 --allowlist-require-removal-condition --fail-on high
 agentic-actions-guard rules --format json
 ```
 
