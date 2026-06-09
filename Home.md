@@ -27,7 +27,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.32
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.33
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
@@ -45,6 +45,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - Commented named write permissions: v1.10.30 treats `contents: write # ...` and `issues: write # ...` as write tokens
 - Inline permission maps: v1.10.31 treats `permissions: { contents: write }` as a write token and explicit permissions declaration
 - Quoted permission write scopes: v1.10.32 treats `"contents": "write"` and `permissions: "write-all"` as write tokens
+- Bracket-notation event inputs: v1.10.33 treats `github.event['issue']['body']` as untrusted AI input
 - Curated AI action checks: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/curated-ai-actions.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
 - AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
