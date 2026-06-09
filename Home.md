@@ -14,7 +14,7 @@ Use this wiki as the maintainer-oriented entry point. The repository README stay
 
 The scanner focuses on risky combinations commonly found in AI triage, AI PR review, release-note, and auto-fix workflows:
 
-- issue, pull request, comment, discussion, accepted answer, review, commit, or branch text sent to an AI agent
+- issue, pull request, comment, discussion, accepted answer, review, commit, branch text, or serialized event objects sent to an AI agent
 - secrets or provider API keys in jobs that process untrusted event text
 - explicit `${{ github.token }}` contexts passed into AI tooling
 - broad or write-capable `GITHUB_TOKEN` permissions
@@ -27,7 +27,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.22
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.23
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
