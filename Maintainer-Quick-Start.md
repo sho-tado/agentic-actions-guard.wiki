@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.33
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.34
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.33
+- uses: sho-tado/agentic-actions-guard@v1.10.34
   with:
     path: .
     format: sarif
@@ -42,6 +42,8 @@ Inline permission maps keep the same meaning as block-style permissions. `permis
 Quoted permission keys and values keep the same meaning as unquoted YAML. `"contents": "write"`, `permissions: { "issues": "write" }`, and `permissions: "write-all"` are treated as write tokens.
 
 Bracket notation keeps the same trust boundary as dotted GitHub event paths. `github.event['issue']['body']`, `github['event']['pull_request']['body']`, `github.event.commits[0]['message']`, and `github.event['client_payload']['prompt']` are treated as untrusted AI inputs.
+
+Top-level workflow input bracket notation is also treated as untrusted for prompt-like fields, including `inputs['prompt']` and `inputs["instructions"]`.
 
 The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, rationale, and removal condition, without re-opening suppressed findings as active alerts:
 
