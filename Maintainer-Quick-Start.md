@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.21
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.22
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.21
+- uses: sho-tado/agentic-actions-guard@v1.10.22
   with:
     path: .
     format: sarif
@@ -27,7 +27,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
 
-The scanner treats issue/PR/comment/discussion text, branch names, commit messages, dispatch payloads, and prompt-like `inputs.*` values from manual or reusable workflows as untrusted when they reach AI automation.
+The scanner treats issue/PR/comment/discussion text, discussion accepted answers, branch names, commit messages, dispatch payloads, and prompt-like `inputs.*` values from manual or reusable workflows as untrusted when they reach AI automation.
 
 Risk rules are scoped to AI-like job blocks when jobs can be parsed, so a workflow title or comment that mentions AI does not make every normal job agentic by itself:
 
