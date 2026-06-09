@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.31
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.32
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.31
+- uses: sho-tado/agentic-actions-guard@v1.10.32
   with:
     path: .
     format: sarif
@@ -38,6 +38,8 @@ For reusable AI workflow jobs, avoid combining caller-controlled event text in `
 Trailing comments do not change the security meaning of scalar settings. `secrets: inherit # ...` is treated as inherited secret exposure, and `permissions: write-all # ...`, `contents: write # ...`, and `issues: write # ...` are treated as write tokens.
 
 Inline permission maps keep the same meaning as block-style permissions. `permissions: { contents: write }` and AI job-level `permissions: { issues: write }` are treated as write tokens.
+
+Quoted permission keys and values keep the same meaning as unquoted YAML. `"contents": "write"`, `permissions: { "issues": "write" }`, and `permissions: "write-all"` are treated as write tokens.
 
 The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, rationale, and removal condition, without re-opening suppressed findings as active alerts:
 
