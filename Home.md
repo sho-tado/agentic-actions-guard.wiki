@@ -27,7 +27,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.35
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.36
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
@@ -48,6 +48,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - Bracket-notation event inputs: v1.10.33 treats `github.event['issue']['body']` as untrusted AI input
 - Bracket-notation workflow inputs: v1.10.34 treats `inputs['prompt']` as untrusted AI input
 - Separator-style workflow inputs: v1.10.35 treats `inputs.issue_body` and `inputs['review_prompt']` as untrusted AI input while leaving operational names such as `inputs.release_ref` out of scope by name alone
+- Bracket-notation AI step outputs: v1.10.36 treats `steps.ai_review.outputs['summary']` and `steps['ai-review'].outputs.summary` as AI output-to-shell when used in `run:`
 - Curated AI action checks: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/curated-ai-actions.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
 - AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md
