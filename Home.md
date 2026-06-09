@@ -27,7 +27,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.28
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.29
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
@@ -41,6 +41,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - Metadata-only AI hint precision: v1.10.26 avoids treating dependent jobs as agentic only because of `needs: ai-build`
 - Reusable AI workflow jobs: v1.10.27 detects AI-like job-level `uses` calls without `steps`
 - Inherited reusable-workflow secrets: v1.10.28 treats `secrets: inherit` as secret exposure in AI jobs
+- Commented scalar security settings: v1.10.29 treats `secrets: inherit # ...` as inherited secret exposure and `permissions: write-all # ...` as a write token
 - Curated AI action checks: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/curated-ai-actions.md
 - Threat model: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-actions-threat-model.md
 - AI patch handoff recipe: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-patch-handoff.md

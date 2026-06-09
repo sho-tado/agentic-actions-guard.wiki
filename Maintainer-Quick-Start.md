@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.28
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.29
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.28
+- uses: sho-tado/agentic-actions-guard@v1.10.29
   with:
     path: .
     format: sarif
@@ -34,6 +34,8 @@ Risk rules are scoped to AI-like job blocks, including quoted job IDs such as `"
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/scanner-precision.md
 
 For reusable AI workflow jobs, avoid combining caller-controlled event text in `with:` with `secrets: inherit`; inherited caller secrets are treated as secret exposure.
+
+Trailing comments do not change the security meaning of scalar settings. `secrets: inherit # ...` is treated as inherited secret exposure, and `permissions: write-all # ...` is treated as a write token.
 
 The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, rationale, and removal condition, without re-opening suppressed findings as active alerts:
 
