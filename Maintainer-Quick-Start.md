@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.36
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.37
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.36
+- uses: sho-tado/agentic-actions-guard@v1.10.37
   with:
     path: .
     format: sarif
@@ -46,6 +46,8 @@ Bracket notation keeps the same trust boundary as dotted GitHub event paths. `gi
 Top-level workflow input bracket notation is also treated as untrusted for prompt-like fields, including `inputs['prompt']` and `inputs["instructions"]`. Separator-style prompt-like input names are covered too, such as `inputs.issue_body`, `inputs['review_prompt']`, and `inputs['comment-body']`; operational names such as `inputs.release_ref` stay out of scope by name alone.
 
 AI step outputs keep the same shell boundary whether they use dotted or bracket notation. `steps.ai_review.outputs.summary`, `steps.ai_review.outputs['summary']`, `steps['ai-review'].outputs.summary`, and `steps['ai-review'].outputs['summary']` are treated as AI output-to-shell when they appear in `run:` and the referenced step is AI-related.
+
+Top-level `env` indirection keeps the same trust boundary when an AI job references the variable. A top-level `ISSUE_BODY: ${{ github.event.issue.body }}` env entry is treated as untrusted AI input when an AI action uses `${{ env.ISSUE_BODY }}` or an AI-related shell step reads `$ISSUE_BODY`.
 
 The default step summary includes severity counts, recommended gate guidance, top findings, a rule breakdown, suggested next actions, and an expiry-sorted accepted-risk review queue when allowlisted findings are present. SARIF artifacts also keep accepted-risk audit metadata under `runs[0].properties.suppressions`, including reason, owner, expires, rationale, and removal condition, without re-opening suppressed findings as active alerts:
 
