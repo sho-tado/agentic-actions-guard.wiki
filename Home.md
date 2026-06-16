@@ -9,6 +9,7 @@ Use this wiki as the maintainer-oriented entry point. The repository README stay
 - [Maintainer Quick Start](Maintainer-Quick-Start)
 - [Rule Overview](Rule-Overview)
 - [Request a Workflow Review](Request-a-Workflow-Review)
+- [AI Workflow Risk Gallery](https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-workflow-risk-gallery.md)
 
 ## What the Tool Looks For
 
@@ -27,7 +28,7 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 ## Current Public Links
 
 - Repository: https://github.com/sho-tado/agentic-actions-guard
-- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.37
+- Latest release: https://github.com/sho-tado/agentic-actions-guard/releases/tag/v1.10.38
 - Public review call: https://github.com/sho-tado/agentic-actions-guard/issues/4
 - Review request form: https://github.com/sho-tado/agentic-actions-guard/issues/new?template=workflow_review_request.yml
 - Rule reference: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/rule-reference.md
@@ -59,5 +60,6 @@ The scanner focuses on risky combinations commonly found in AI triage, AI PR rev
 - Drop-in workflow templates: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-templates.md
 - Step summary example with rule breakdowns and suggested next actions: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/step-summary-example.md
 - Workflow run handoff hardening: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/workflow-run-handoff.md
+- AI workflow risk gallery: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-workflow-risk-gallery.md
 - Fixture corpus, including comment-triggered and scheduled batch triage examples: https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/fixture-corpus.md
 - Open contributor tasks: https://github.com/sho-tado/agentic-actions-guard/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22

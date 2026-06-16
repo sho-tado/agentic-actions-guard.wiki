@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.37
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.38
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.37
+- uses: sho-tado/agentic-actions-guard@v1.10.38
   with:
     path: .
     format: sarif
@@ -79,6 +79,10 @@ Allowlist `rule` matchers must use exact known rule IDs. Windows-style workflow 
 For how findings, accepted risks, CI gates, output formats, and public-review boundaries are handled, see:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/finding-lifecycle.md
+
+For quick public-safe examples of normal-looking AI workflows that cross trust boundaries, see:
+
+https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/ai-workflow-risk-gallery.md
 
 For stable JSON and SARIF fields used by downstream automation, see:
 
