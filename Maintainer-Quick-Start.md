@@ -5,7 +5,7 @@ This page is for maintainers who want a quick safety pass before enabling AI tri
 ## Local Review
 
 ```powershell
-python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.38
+python -m pip install git+https://github.com/sho-tado/agentic-actions-guard.git@v1.10.39
 agentic-actions-guard scan . --format review --review-target owner/repo --fail-on critical
 ```
 
@@ -14,7 +14,7 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 ## GitHub Actions
 
 ```yaml
-- uses: sho-tado/agentic-actions-guard@v1.10.38
+- uses: sho-tado/agentic-actions-guard@v1.10.39
   with:
     path: .
     format: sarif
@@ -27,11 +27,15 @@ Start with `--fail-on critical` so the first rollout catches the highest-risk co
 
 For a softer rollout, use `format: annotations` first so maintainers can see findings in logs before enforcing a stricter gate.
 
+The v1.10.39 composite action passes configured inputs through step-scoped environment variables instead of inserting them directly into generated Bash source.
+
 The scanner treats issue/PR/comment/discussion text, discussion accepted answers, branch names, commit messages, dispatch payloads, event payload files such as `${{ github.event_path }}` or `$GITHUB_EVENT_PATH`, selected serialized `github.event.*` objects, and prompt-like `inputs.*` values from manual or reusable workflows as untrusted when they reach AI automation.
 
 Risk rules are scoped to AI-like job blocks, including quoted job IDs such as `"ai-review":` and reusable workflow jobs that call AI-like job-level `uses:` targets. Workflow titles, comments, or metadata-only references such as `needs: ai-build` do not make every normal job agentic by themselves:
 
 https://github.com/sho-tado/agentic-actions-guard/blob/main/docs/scanner-precision.md
+
+YAML comments are excluded from AI hints and risk matching, while expressions inside literal or folded block scalars remain visible. `pull_request_target` and `workflow_run` findings are derived from the top-level `on` declaration, not same-named action inputs or nested keys.
 
 For reusable AI workflow jobs, avoid combining caller-controlled event text in `with:` with `secrets: inherit`; inherited caller secrets are treated as secret exposure.
 
